@@ -1,0 +1,51 @@
+# CI: lint, testes (Vitest + Jest) e build de todos os pacotes a cada push e pull request.
+# Os testes E2E (Playwright) ficam de fora: precisam da stack completa no ar (ver docs/comandos.md).
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # Versão do pnpm vem de "packageManager" no package.json
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared package
+        run: pnpm --filter @orcestra/shared build
+
+      # Só gera o client a partir do schema; não conecta em banco
+      - name: Generate Prisma client
+        run: pnpm --filter @orcestra/api exec prisma generate
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
