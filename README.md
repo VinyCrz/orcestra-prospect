@@ -4,10 +4,13 @@
 
 ### Prospecção de Empresas Juniores, do mapa ao primeiro contato
 
+[English](README.en.md) · **Português**
+
 Plataforma de prospecção B2B da **Orc'estra Gamificação**, focada nas Empresas Juniores (EJs) do
 Movimento Empresa Júnior. Junta uma base nacional de EJs, montada só com dados públicos, com um funil de vendas
 simples de usar.
 
+[![CI](https://github.com/VinyCrz/orcestra-prospect/actions/workflows/ci.yml/badge.svg)](https://github.com/VinyCrz/orcestra-prospect/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![NestJS](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)](https://nestjs.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -15,8 +18,8 @@ simples de usar.
 [![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io)
 [![LGPD](https://img.shields.io/badge/LGPD-dados%20institucionais-014E18)](docs/base-ejs.md)
 
-[Funcionalidades](#-o-que-ele-faz) · [Telas](#-telas) · [A base de EJs](#-a-base-de-ejs) ·
-[Como funciona](#-como-funciona) · [Rodar localmente](#-rodar-localmente) · [Documentação](#-documentação)
+[Funcionalidades](#-o-que-ele-faz) · [Telas](#%EF%B8%8F-telas) · [A base de EJs](#%EF%B8%8F-a-base-de-ejs) ·
+[Como funciona](#%EF%B8%8F-como-funciona) · [Rodar localmente](#-rodar-localmente) · [Documentação](#-documentação)
 
 <br />
 
@@ -102,6 +105,7 @@ flowchart TB
 - O navegador só fala com o front, que repassa `/api/*` para a API. Não há CORS, e o cookie de sessão é `httpOnly`.
 - Senhas usam argon2id, o login dura 15 minutos com refresh token rotativo, há rate limit e três papéis
   (ADMIN, GESTOR e SDR).
+- **Integração contínua** no GitHub Actions: lint, testes e build de todos os pacotes a cada push.
 
 | Camada | Tecnologias |
 | --- | --- |
